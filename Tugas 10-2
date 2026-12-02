@@ -1,0 +1,18 @@
+def find_near(data, target, eps):
+    for i, value in enumerate(data):
+        if abs(value - target) <= eps:
+            return i
+    return -1
+
+
+n = int(input("Jumlah data: "))
+data = [float(input(f"data[{i}]: ")) for i in range(n)]
+target = float(input("Nilai yang dicari: "))
+eps = float(input("Toleransi (eps): "))
+
+idx = find_near(data, target, eps)
+
+if idx == -1:
+    print(f"Tidak ada nilai dalam toleransi {eps} dari {target}")
+else:
+    print(f"Ditemukan di indeks {idx} (nilai {data[idx]})")
